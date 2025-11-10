@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg: theme(colors.slate.950);
+  --color-surface: theme(colors.slate.900);
+  --color-border: theme(colors.slate.800);
+  --color-text: theme(colors.slate.100);
+  --color-muted: theme(colors.slate.400);
+  --color-accent: theme(colors.cyan.500);
+  --color-accent-2: theme(colors.blue.500);
+  --color-success: theme(colors.emerald.500);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+    color: var(--color-text);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility for using the keyframes easily */
+@utility fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@utility slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+
